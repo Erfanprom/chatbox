@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <title>ChatBox | پیام‌رسان</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1018;--panel:#111a26;--panel2:#172333;--line:#253448;--text:#edf4fc;--muted:#91a2b8;--accent:#36c99a;--accent2:#1d9d79;--danger:#ff7777}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142438 0,#0b1018 55%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer;border:0} .hidden{display:none!important}
+    .wrap{max-width:1100px;margin:0 auto;padding:24px;min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .auth{width:min(440px,100%);background:rgba(17,26,38,.96);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 24px 80px #0007}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#35d5a2,#187d91);display:grid;place-items:center;font-size:23px}
+    h1,h2,p{margin:0}.brand h1{font-size:23px}.muted{color:var(--muted)}.sub{font-size:13px;margin-top:5px}
+    .tabs{display:flex;background:#0b121c;padding:4px;border-radius:12px;margin:22px 0 18px}.tabs button{flex:1;background:transparent;color:var(--muted);padding:11px;border-radius:9px}.tabs button.active{background:#203248;color:white}
+    label{display:block;font-size:13px;color:#b8c7d9;margin:14px 0 7px}input{width:100%;padding:13px 14px;border:1px solid var(--line);background:#0b121c;color:var(--text);border-radius:11px;outline:none}input:focus{border-color:var(--accent)}
+    .primary{background:var(--accent);color:#06251c;font-weight:750;padding:13px 16px;border-radius:11px;width:100%;margin-top:18px}.primary:disabled{opacity:.55;cursor:wait}
+    .notice{font-size:13px;line-height:1.8;margin-top:14px;color:var(--muted);min-height:22px}.notice.error{color:var(--danger)}.notice.ok{color:#69dfb7}
+    .app{width:100%;height:min(760px,calc(100vh - 48px));min-height:560px;background:rgba(17,26,38,.97);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:320px 1fr;box-shadow:0 24px 80px #0007}
+    .side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}.sidehead{padding:20px;border-bottom:1px solid var(--line)}.sidehead .brand{margin:0}.me{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:10px}.me small{display:block;color:var(--muted);margin-top:4px}
+    .ghost{background:#223247;color:#d9e8f7;padding:9px 12px;border-radius:9px;font-size:12px}.search{padding:14px}.search input{padding:11px 13px}.users{overflow:auto;padding:0 10px 12px}
+    .user{width:100%;display:flex;align-items:center;gap:11px;text-align:right;padding:12px;background:transparent;color:var(--text);border-radius:12px}.user:hover,.user.selected{background:#1b2b3e}.avatar{width:42px;height:42px;flex:none;border-radius:50%;background:linear-gradient(135deg,#2c9b8b,#355d9b);display:grid;place-items:center;font-weight:700}.usertext{min-width:0;flex:1}.usertext b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.usertext small{color:var(--muted);font-size:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#68798d;margin-left:5px}.dot.on{background:var(--accent)}
+    .chat{display:flex;flex-direction:column;min-width:0}.chathead{height:76px;padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.chathead b{display:block}.chathead small{color:var(--muted)}.empty{flex:1;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);line-height:2}.messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:min(76%,520px);padding:11px 14px;border-radius:15px 15px 4px 15px;background:#203249;align-self:flex-start;line-height:1.7;overflow-wrap:anywhere}.bubble.mine{background:#176b57;align-self:flex-end;border-radius:15px 15px 4px 15px}.bubble time{display:block;font-size:10px;color:#b7c8d7;margin-top:4px;opacity:.8}
+    .composer{padding:15px 18px;border-top:1px solid var(--line);display:flex;gap:10px}.composer input{flex:1;min-width:0}.send{background:var(--accent);color:#06251c;font-weight:800;border-radius:11px;padding:0 20px}.foot{padding:8px 18px;color:var(--muted);font-size:11px;text-align:center}
+    @media(max-width:700px){.wrap{padding:0}.app{height:100vh;min-height:0;border-radius:0;border:0;grid-template-columns:112px 1fr}.sidehead{padding:12px 8px}.sidehead .brand{justify-content:center}.sidehead .brand h1,.sidehead .sub,.me .who,.me .ghost{display:none}.me{justify-content:center;margin-top:12px}.search{padding:8px}.search input{font-size:11px;padding:10px 7px}.users{padding:0 5px}.user{padding:10px 5px;flex-direction:column;gap:5px;text-align:center}.usertext b{font-size:11px;max-width:94px}.usertext small{font-size:10px}.avatar{width:38px;height:38px}.chathead{height:66px;padding:10px}.messages{padding:13px}.composer{padding:10px}.send{padding:0 14px}.bubble{max-width:88%}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section id="authView" class="auth">
+    <div class="brand"><div class="logo">✦</div><div><h1>ChatBox</h1><p class="muted sub">یک گفت‌وگوی ساده، سریع و آنلاین</p></div></div>
+    <div class="tabs"><button id="loginTab" class="active" type="button">ورود</button><button id="signupTab" type="button">ثبت‌نام</button></div>
+    <form id="authForm">
+      <div id="usernameField" class="hidden"><label for="username">نام کاربری</label><input id="username" autocomplete="username" maxlength="24" placeholder="مثلاً ali_123"></div>
+      <label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+      <label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="حداقل ۶ کاراکتر">
+      <button id="authButton" class="primary" type="submit">ورود به حساب</button>
+    </form>
+    <div id="authNotice" class="notice" role="status">برای شروع وارد حساب خودت شو یا ثبت‌نام کن.</div>
+  </section>
+
+  <section id="appView" class="app hidden">
+    <aside class="side">
+      <div class="sidehead">
+        <div class="brand"><div class="logo">✦</div><div><h1>ChatBox</h1><p class="muted sub">پیام‌رسان آنلاین</p></div></div>
+        <div class="me"><div class="who"><b id="myName">کاربر</b><small>حساب شما</small></div><button id="logoutBtn" class="ghost" type="button">خروج</button></div>
+      </div>
+      <div class="search"><input id="userSearch" placeholder="جست‌وجوی نام کاربری..." autocomplete="off"></div>
+      <div id="usersList" class="users"></div>
+    </aside>
+    <main class="chat">
+      <header class="chathead"><div id="chatAvatar" class="avatar">?</div><div><b id="chatName">یک گفتگو انتخاب کن</b><small id="chatStatus">برای شروع، کاربری را انتخاب کن</small></div></header>
+      <div id="emptyState" class="empty">✦<br>از فهرست کاربران، یک نفر را انتخاب کن<br><small>پیام‌ها فقط برای فرستنده و گیرنده قابل مشاهده‌اند.</small></div>
+      <div id="messages" class="messages hidden"></div>
+      <form id="composer" class="composer hidden"><input id="messageInput" maxlength="4000" placeholder="پیامت رو بنویس..." autocomplete="off"><button class="send" type="submit">ارسال</button></form>
+      <div class="foot">ChatBox · گفت‌وگوی خصوصی</div>
+    </main>
+  </section>
+</div>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://fdbzspnhefeociywjoai.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_U-qgzGwXd2ca3iuV1gQRsw_DM1FnfOt";
+  const { createClient } = window.supabase;
+  const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  const $ = id => document.getElementById(id);
+  let mode = "login", currentUser = null, currentProfile = null, selectedUser = null;
+  let messageChannel = null, presenceChannel = null, onlineIds = new Set(), allProfiles = [];
+
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+  const setNotice = (message, type="") => {
+    $("authNotice").textContent = message;
+    $("authNotice").className = "notice " + type;
+  };
+  const setMode = next => {
+    mode = next;
+    $("loginTab").classList.toggle("active", mode === "login");
+    $("signupTab").classList.toggle("active", mode === "signup");
+    $("usernameField").classList.toggle("hidden", mode !== "signup");
+    $("authButton").textContent = mode === "login" ? "ورود به حساب" : "ساخت حساب";
+    $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
+    setNotice(mode === "login" ? "ایمیلت و رمز عبورت رو وارد کن." : "یک نام کاربری یکتا انتخاب کن.");
+  };
+  $("loginTab").addEventListener("click", () => setMode("login"));
+  $("signupTab").addEventListener("click", () => setMode("signup"));
+
+  $("authForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("authButton");
+    button.disabled = true;
+    setNotice("لطفاً صبر کن...");
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    try {
+      if (mode === "signup") {
+        const username = $("username").value.trim().toLowerCase();
+        if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+          setNotice("نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط باشد.", "error");
+          return;
+        }
+        const { data, error } = await db.auth.signUp({
+          email, password, options: { data: { username } }
+        });
+        if (error) throw error;
+        if (data.session) {
+          setNotice("حساب ساخته شد. در حال ورود...", "ok");
+        } else {
+          setNotice("حساب ساخته شد. ایمیلت رو برای تأیید باز کن؛ سپس وارد شو.", "ok");
+          setMode("login");
+        }
+      } else {
+        const { error } = await db.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      }
+    } catch (error) {
+      setNotice(error.message || "خطایی رخ داد.", "error");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  async function loadMyProfile() {
+    const { data, error } = await db.from("profiles").select("id, username").eq("id", currentUser.id).maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error("پروفایل پیدا نشد. تأیید ایمیل و اجرای Trigger ثبت‌نام را بررسی کن.");
+    currentProfile = data;
+    $("myName").textContent = data.username;
+  }
+
+  async function loadProfiles() {
+    const term = $("userSearch").value.trim();
+    let query = db.from("profiles").select("id, username").neq("id", currentUser.id).order("username").limit(100);
+    if (term) query = query.ilike("username", `%${term}%`);
+    const { data, error } = await query;
+    if (error) throw error;
+    allProfiles = data || [];
+    renderProfiles();
+  }
+
+  function renderProfiles() {
+    const list = $("usersList");
+    if (!allProfiles.length) {
+      list.innerHTML = '<p class="muted" style="font-size:12px;text-align:center;padding:18px">کاربری پیدا نشد.</p>';
+      return;
+    }
+    list.innerHTML = allProfiles.map(profile => `
+      <button class="user ${selectedUser?.id === profile.id ? "selected" : ""}" data-id="${escapeHtml(profile.id)}" type="button">
+        <span class="avatar">${escapeHtml(profile.username.slice(0,1).toUpperCase())}</span>
+        <span class="usertext"><b>${escapeHtml(profile.username)}</b><small><i class="dot ${onlineIds.has(profile.id) ? "on" : ""}"></i>${onlineIds.has(profile.id) ? "آنلاین" : "برای گفتگو"}</small></span>
+      </button>`).join("");
+    list.querySelectorAll(".user").forEach(button => button.addEventListener("click", () => {
+      const profile = allProfiles.find(item => item.id === button.dataset.id);
+      if (profile) openConversation(profile);
+    }));
+  }
+
+  function addMessage(message) {
+    if (!selectedUser) return;
+    const belongs = (message.sender_id === currentUser.id && message.receiver_id === selectedUser.id) ||
+                    (message.sender_id === selectedUser.id && message.receiver_id === currentUser.id);
+    if (!belongs || $("messages").querySelector(`[data-message-id="${message.id}"]`)) return;
+    const mine = message.sender_id === currentUser.id;
+    const bubble = document.createElement("div");
+    bubble.className = "bubble" + (mine ? " mine" : "");
+    bubble.dataset.messageId = message.id;
+    const content = document.createElement("div");
+    content.textContent = message.content;
+    const time = document.createElement("time");
+    time.textContent = new Date(message.created_at).toLocaleTimeString("fa-IR", {hour:"2-digit", minute:"2-digit"});
+    bubble.append(content, time);
+    $("messages").appendChild(bubble);
+    $("messages").scrollTop = $("messages").scrollHeight;
+  }
+
+  async function loadMessages() {
+    if (!selectedUser) return;
+    $("messages").innerHTML = "";
+    const { data, error } = await db.from("messages").select("id,sender_id,receiver_id,content,created_at")
+      .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${selectedUser.id}),and(sender_id.eq.${selectedUser.id},receiver_id.eq.${currentUser.id})`)
+      .order("created_at", { ascending: true }).limit(200);
+    if (error) throw error;
+    (data || []).forEach(addMessage);
+  }
+
+  async function openConversation(profile) {
+    selectedUser = profile;
+    $("emptyState").classList.add("hidden");
+    $("messages").classList.remove("hidden");
+    $("composer").classList.remove("hidden");
+    $("chatName").textContent = profile.username;
+    $("chatAvatar").textContent = profile.username.slice(0,1).toUpperCase();
+    $("chatStatus").textContent = onlineIds.has(profile.id) ? "آنلاین" : "گفت‌وگوی خصوصی";
+    renderProfiles();
+    try { await loadMessages(); }
+    catch (error) { alert("دریافت پیام‌ها ناموفق بود: " + error.message); }
+    $("messageInput").focus();
+  }
+
+  $("composer").addEventListener("submit", async event => {
+    event.preventDefault();
+    const content = $("messageInput").value.trim();
+    if (!content || !selectedUser) return;
+    const sendButton = $("composer").querySelector("button");
+    sendButton.disabled = true;
+    try {
+      const { data, error } = await db.from("messages").insert({
+        sender_id: currentUser.id,
+        receiver_id: selectedUser.id,
+        content
+      }).select("id,sender_id,receiver_id,content,created_at").single();
+      if (error) throw error;
+      addMessage(data);
+      $("messageInput").value = "";
+    } catch (error) {
+      alert("ارسال پیام ناموفق بود: " + error.message);
+    } finally { sendButton.disabled = false; $("messageInput").focus(); }
+  });
+
+  function startRealtime() {
+    if (messageChannel) db.removeChannel(messageChannel);
+    messageChannel = db.channel("chat-messages-" + currentUser.id)
+      .on("postgres_changes", {event:"INSERT", schema:"public", table:"messages"}, payload => {
+        addMessage(payload.new);
+      }).subscribe();
+
+    if (presenceChannel) db.removeChannel(presenceChannel);
+    presenceChannel = db.channel("online-users", {config:{presence:{key:currentUser.id}}});
+    presenceChannel.on("presence", {event:"sync"}, () => {
+      const state = presenceChannel.presenceState();
+      onlineIds = new Set(Object.keys(state));
+      renderProfiles();
+      if (selectedUser) $("chatStatus").textContent = onlineIds.has(selectedUser.id) ? "آنلاین" : "گفت‌وگوی خصوصی";
+    }).subscribe(async status => {
+      if (status === "SUBSCRIBED") {
+        await presenceChannel.track({username: currentProfile.username, online_at: new Date().toISOString()});
+      }
+    });
+  }
+
+  async function enterApp(user) {
+    currentUser = user;
+    await loadMyProfile();
+    $("authView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    await loadProfiles();
+    startRealtime();
+  }
+
+  async function leaveApp() {
+    if (messageChannel) await db.removeChannel(messageChannel);
+    if (presenceChannel) await db.removeChannel(presenceChannel);
+    messageChannel = presenceChannel = null;
+    onlineIds.clear(); currentUser = currentProfile = selectedUser = null;
+    $("appView").classList.add("hidden");
+    $("authView").classList.remove("hidden");
+    $("messages").classList.add("hidden");
+    $("composer").classList.add("hidden");
+    $("emptyState").classList.remove("hidden");
+    $("usersList").innerHTML = "";
+    $("password").value = "";
+    setMode("login");
+  }
+  $("logoutBtn").addEventListener("click", async () => {
+    await db.auth.signOut();
+    await leaveApp();
+  });
+  let searchTimer;
+  $("userSearch").addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => loadProfiles().catch(error => alert(error.message)), 250);
+  });
+
+  db.auth.onAuthStateChange(async (_event, session) => {
+    if (session?.user && !currentUser) {
+      try { await enterApp(session.user); }
+      catch (error) {
+        setNotice(error.message || "ورود ناموفق بود.", "error");
+        await db.auth.signOut();
+      }
+    }
+  });
+  db.auth.getSession().then(async ({data}) => {
+    if (data.session && !currentUser) {
+      try { await enterApp(data.session.user); }
+      catch (error) { setNotice(error.message || "بارگذاری حساب ناموفق بود.", "error"); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
