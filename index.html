@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#060913">
+  <title>ChatBox | پیام‌رسان</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2334e0a8' d='M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.8-10.2-11-11C7.2 11.2 11.2 7.2 12 1z'/%3E%3C/svg%3E">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300..900&display=swap">
+  <style>
+:root{color-scheme:dark;--bg:#060913;--text:#eef2ff;--muted:#9aa7c7;--line:rgba(160,175,255,.14);--mint:#34e0a8;--violet:#7b5cff;--gold:#ffd479;--danger:#ff8a9b}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:rgba(160,175,255,.28) transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+::selection{background:rgba(123,92,255,.5)}
+button,input{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+h1,h2,p{margin:0}.muted{color:var(--muted)}.ic{width:18px;height:18px;flex:none}
+/* sky */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(120% 80% at 85% 0,#191350 0,transparent 60%),radial-gradient(90% 70% at 0 100%,#06332d 0,transparent 60%),var(--bg)}
+.sky i{position:absolute;border-radius:50%;will-change:transform}
+.a1{width:70vmax;height:70vmax;left:-20vmax;top:-30vmax;background:radial-gradient(circle,rgba(123,92,255,.4),transparent 65%);animation:drift 26s ease-in-out infinite alternate}
+.a2{width:60vmax;height:60vmax;right:-25vmax;bottom:-25vmax;background:radial-gradient(circle,rgba(52,224,168,.27),transparent 65%);animation:drift 32s ease-in-out infinite alternate-reverse}
+.a3{width:40vmax;height:40vmax;right:12vw;top:-16vmax;background:radial-gradient(circle,rgba(255,111,165,.2),transparent 65%);animation:drift 38s ease-in-out infinite alternate}
+.st{position:absolute;inset:0}.s1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380'%3E%3Ccircle cx='123' cy='57' r='0.6' fill='%23fff' opacity='0.30'/%3E%3Ccircle cx='204' cy='139' r='0.6' fill='%23fff' opacity='0.84'/%3E%3Ccircle cx='82' cy='33' r='1.2' fill='%23fff' opacity='0.30'/%3E%3Ccircle cx='34' cy='161' r='1.5' fill='%23fff' opacity='0.33'/%3E%3Ccircle cx='85' cy='238' r='0.6' fill='%23fff' opacity='0.63'/%3E%3Ccircle cx='151' cy='371' r='0.6' fill='%23fff' opacity='0.61'/%3E%3Ccircle cx='51' cy='159' r='1.5' fill='%23fff' opacity='0.33'/%3E%3Ccircle cx='117' cy='310' r='0.8' fill='%23fff' opacity='0.32'/%3E%3Ccircle cx='217' cy='71' r='0.6' fill='%23fff' opacity='0.61'/%3E%3Ccircle cx='24' cy='23' r='0.8' fill='%23fff' opacity='0.57'/%3E%3Ccircle cx='202' cy='295' r='1.2' fill='%23fff' opacity='0.63'/%3E%3Ccircle cx='172' cy='114' r='0.8' fill='%23fff' opacity='0.70'/%3E%3Ccircle cx='93' cy='218' r='1.5' fill='%23fff' opacity='0.57'/%3E%3Ccircle cx='131' cy='171' r='1.5' fill='%23fff' opacity='0.89'/%3E%3Ccircle cx='45' cy='159' r='1' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='186' cy='15' r='0.6' fill='%23fff' opacity='0.75'/%3E%3Ccircle cx='218' cy='333' r='1' fill='%23fff' opacity='0.47'/%3E%3Ccircle cx='133' cy='189' r='1.2' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='36' cy='103' r='0.6' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='267' cy='246' r='1.2' fill='%23fff' opacity='0.43'/%3E%3Ccircle cx='147' cy='254' r='0.6' fill='%23fff' opacity='0.86'/%3E%3Ccircle cx='135' cy='232' r='1.2' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='292' cy='49' r='0.8' fill='%23fff' opacity='0.51'/%3E%3Ccircle cx='348' cy='189' r='0.8' fill='%23fff' opacity='0.54'/%3E%3Ccircle cx='209' cy='336' r='1.2' fill='%23fff' opacity='0.81'/%3E%3Ccircle cx='106' cy='158' r='1' fill='%23fff' opacity='0.69'/%3E%3Ccircle cx='145' cy='88' r='0.6' fill='%23fff' opacity='0.36'/%3E%3Ccircle cx='88' cy='89' r='1.2' fill='%23fff' opacity='0.79'/%3E%3Ccircle cx='69' cy='107' r='0.8' fill='%23fff' opacity='0.52'/%3E%3Ccircle cx='140' cy='215' r='0.8' fill='%23fff' opacity='0.70'/%3E%3Ccircle cx='196' cy='235' r='0.6' fill='%23fff' opacity='0.55'/%3E%3Ccircle cx='331' cy='362' r='1.5' fill='%23fff' opacity='0.51'/%3E%3Ccircle cx='152' cy='39' r='1.2' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='26' cy='79' r='0.8' fill='%23fff' opacity='0.32'/%3E%3Ccircle cx='228' cy='39' r='1.5' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='39' cy='138' r='0.6' fill='%23fff' opacity='0.30'/%3E%3Ccircle cx='79' cy='143' r='1' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='229' cy='180' r='0.6' fill='%23fff' opacity='0.80'/%3E%3Ccircle cx='377' cy='177' r='1.2' fill='%23fff' opacity='0.45'/%3E%3Ccircle cx='55' cy='285' r='1' fill='%23fff' opacity='0.56'/%3E%3Ccircle cx='263' cy='196' r='0.8' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='201' cy='56' r='1.5' fill='%23fff' opacity='0.84'/%3E%3Ccircle cx='288' cy='113' r='0.6' fill='%23fff' opacity='0.70'/%3E%3Ccircle cx='99' cy='139' r='0.8' fill='%23fff' opacity='0.48'/%3E%3Ccircle cx='85' cy='206' r='1.5' fill='%23fff' opacity='0.46'/%3E%3Ccircle cx='85' cy='308' r='0.8' fill='%23fff' opacity='0.77'/%3E%3Cpath d='M303 268Q303 275 310 275Q303 275 303 282Q303 275 296 275Q303 275 303 268Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M93 189Q93 196 100 196Q93 196 93 203Q93 196 86 196Q93 196 93 189Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M139 15Q139 22 146 22Q139 22 139 29Q139 22 132 22Q139 22 139 15Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M22 104Q22 111 29 111Q22 111 22 118Q22 111 15 111Q22 111 22 104Z' fill='%23ffd479' opacity='.85'/%3E%3C/svg%3E");background-size:380px;animation:tw 5s ease-in-out infinite}.s2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Ccircle cx='92' cy='386' r='1' fill='%23fff' opacity='0.56'/%3E%3Ccircle cx='121' cy='444' r='1.5' fill='%23fff' opacity='0.37'/%3E%3Ccircle cx='295' cy='442' r='0.6' fill='%23fff' opacity='0.49'/%3E%3Ccircle cx='328' cy='39' r='0.8' fill='%23fff' opacity='0.85'/%3E%3Ccircle cx='389' cy='245' r='1.2' fill='%23fff' opacity='0.65'/%3E%3Ccircle cx='19' cy='184' r='1.2' fill='%23fff' opacity='0.70'/%3E%3Ccircle cx='363' cy='525' r='0.6' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='458' cy='70' r='0.6' fill='%23fff' opacity='0.54'/%3E%3Ccircle cx='309' cy='192' r='1.2' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='372' cy='263' r='0.8' fill='%23fff' opacity='0.30'/%3E%3Ccircle cx='111' cy='377' r='1.5' fill='%23fff' opacity='0.89'/%3E%3Ccircle cx='40' cy='314' r='1.5' fill='%23fff' opacity='0.79'/%3E%3Ccircle cx='113' cy='517' r='1.5' fill='%23fff' opacity='0.52'/%3E%3Ccircle cx='205' cy='253' r='1.2' fill='%23fff' opacity='0.46'/%3E%3Ccircle cx='271' cy='149' r='0.6' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='401' cy='550' r='0.6' fill='%23fff' opacity='0.57'/%3E%3Ccircle cx='308' cy='419' r='0.8' fill='%23fff' opacity='0.62'/%3E%3Ccircle cx='178' cy='549' r='0.6' fill='%23fff' opacity='0.37'/%3E%3Ccircle cx='95' cy='195' r='1' fill='%23fff' opacity='0.48'/%3E%3Ccircle cx='334' cy='172' r='0.6' fill='%23fff' opacity='0.36'/%3E%3Ccircle cx='517' cy='97' r='1.2' fill='%23fff' opacity='0.49'/%3E%3Ccircle cx='383' cy='379' r='0.8' fill='%23fff' opacity='0.51'/%3E%3Ccircle cx='554' cy='538' r='1.5' fill='%23fff' opacity='0.26'/%3E%3Ccircle cx='194' cy='283' r='0.8' fill='%23fff' opacity='0.86'/%3E%3Ccircle cx='138' cy='315' r='1.2' fill='%23fff' opacity='0.77'/%3E%3Ccircle cx='433' cy='271' r='1' fill='%23fff' opacity='0.28'/%3E%3Ccircle cx='144' cy='162' r='1.2' fill='%23fff' opacity='0.41'/%3E%3Ccircle cx='221' cy='487' r='0.8' fill='%23fff' opacity='0.89'/%3E%3Ccircle cx='418' cy='268' r='1' fill='%23fff' opacity='0.34'/%3E%3Ccircle cx='364' cy='510' r='1.2' fill='%23fff' opacity='0.27'/%3E%3Ccircle cx='119' cy='469' r='0.8' fill='%23fff' opacity='0.82'/%3E%3Ccircle cx='337' cy='239' r='1.5' fill='%23fff' opacity='0.84'/%3E%3Ccircle cx='267' cy='78' r='1.5' fill='%23fff' opacity='0.43'/%3E%3Ccircle cx='430' cy='6' r='0.8' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='13' cy='332' r='0.8' fill='%23fff' opacity='0.80'/%3E%3Ccircle cx='327' cy='144' r='1.2' fill='%23fff' opacity='0.74'/%3E%3Ccircle cx='455' cy='78' r='0.8' fill='%23fff' opacity='0.31'/%3E%3Ccircle cx='53' cy='14' r='1.2' fill='%23fff' opacity='0.76'/%3E%3Ccircle cx='40' cy='67' r='1' fill='%23fff' opacity='0.33'/%3E%3Ccircle cx='302' cy='182' r='1.2' fill='%23fff' opacity='0.83'/%3E%3Ccircle cx='348' cy='102' r='1.2' fill='%23fff' opacity='0.38'/%3E%3Ccircle cx='417' cy='424' r='1.5' fill='%23fff' opacity='0.71'/%3E%3Ccircle cx='489' cy='434' r='0.6' fill='%23fff' opacity='0.50'/%3E%3Ccircle cx='484' cy='223' r='1.5' fill='%23fff' opacity='0.36'/%3E%3Ccircle cx='398' cy='142' r='1.5' fill='%23fff' opacity='0.45'/%3E%3Ccircle cx='23' cy='218' r='1' fill='%23fff' opacity='0.72'/%3E%3Ccircle cx='555' cy='458' r='1.5' fill='%23fff' opacity='0.57'/%3E%3Ccircle cx='321' cy='305' r='0.6' fill='%23fff' opacity='0.58'/%3E%3Ccircle cx='411' cy='542' r='1' fill='%23fff' opacity='0.44'/%3E%3Ccircle cx='350' cy='424' r='0.8' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='456' cy='547' r='1' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='368' cy='235' r='0.6' fill='%23fff' opacity='0.67'/%3E%3Ccircle cx='351' cy='452' r='1.2' fill='%23fff' opacity='0.58'/%3E%3Ccircle cx='530' cy='381' r='1.2' fill='%23fff' opacity='0.56'/%3E%3Ccircle cx='287' cy='490' r='0.6' fill='%23fff' opacity='0.40'/%3E%3Ccircle cx='27' cy='243' r='0.8' fill='%23fff' opacity='0.43'/%3E%3Ccircle cx='330' cy='227' r='1.2' fill='%23fff' opacity='0.55'/%3E%3Ccircle cx='132' cy='216' r='1.2' fill='%23fff' opacity='0.40'/%3E%3Ccircle cx='512' cy='366' r='0.6' fill='%23fff' opacity='0.56'/%3E%3Ccircle cx='275' cy='402' r='0.8' fill='%23fff' opacity='0.76'/%3E%3Cpath d='M348 412Q348 419 355 419Q348 419 348 426Q348 419 341 419Q348 419 348 412Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M370 465Q370 472 377 472Q370 472 370 479Q370 472 363 472Q370 472 370 465Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M387 371Q387 378 394 378Q387 378 387 385Q387 378 380 378Q387 378 387 371Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M143 496Q143 503 150 503Q143 503 143 510Q143 503 136 503Q143 503 143 496Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M219 334Q219 341 226 341Q219 341 219 348Q219 341 212 341Q219 341 219 334Z' fill='%23ffd479' opacity='.85'/%3E%3C/svg%3E");background-size:560px;animation:tw 7s ease-in-out -3s infinite}
+body:has(#appView:not(.hidden)) .sky *{animation-play-state:paused}
+@keyframes drift{to{transform:translate3d(6vmax,5vmax,0) scale(1.15)}}@keyframes tw{50%{opacity:.3}}@keyframes spin{to{transform:rotate(1turn)}}@keyframes float{50%{transform:translateY(-9px)}}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}@keyframes ping{to{box-shadow:0 0 0 7px rgba(52,224,168,0)}}@keyframes shine{to{background-position:-250% 0}}
+/* shells */
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.auth,.app{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 40px 120px -20px #000d}
+.auth::before,.app::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(123,92,255,.7),rgba(255,255,255,.06) 40%,rgba(52,224,168,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+/* brand */
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#34e0a8,#7b5cff);box-shadow:0 10px 26px -8px rgba(123,92,255,.8),inset 0 1px 0 rgba(255,255,255,.45)}.logo svg{width:26px;height:26px}
+.brand h1{font-size:25px;font-weight:800;letter-spacing:-.01em}.sub{font-size:13px;margin-top:3px}
+/* auth */
+.auth{width:min(980px,100%);display:grid;grid-template-columns:minmax(0,430px) 1fr;background:linear-gradient(160deg,rgba(20,26,58,.82),rgba(8,12,28,.92));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.form{padding:38px 36px}
+.art{position:relative;padding:34px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;border-right:1px solid var(--line);background:radial-gradient(80% 60% at 50% 30%,rgba(123,92,255,.3),transparent 70%)}
+.art h2{font-family:"Lalezar","Vazirmatn",sans-serif;font-weight:400;font-size:36px;line-height:1.5;margin-top:8px}.art p{font-size:14px;line-height:2;max-width:320px}
+.feat{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.feat span{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#cfd8f6}.feat .ic{width:15px;height:15px;color:var(--mint)}
+/* orbit */
+.orbit{position:relative;width:min(300px,64vw);aspect-ratio:1}.orbit.sm{width:200px}
+.ring{position:absolute;inset:var(--i);border:1px solid rgba(180,190,255,.22);border-radius:50%;animation:spin var(--t) linear infinite}
+.ring:nth-child(1){--i:30%;--t:14s}.ring:nth-child(2){--i:15%;--t:24s;border-style:dashed}.ring:nth-child(3){--i:0%;--t:38s}
+.sat{position:absolute;top:0;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;animation:spin var(--t) linear infinite reverse;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px -4px #000}
+.sat.b{top:100%}.s1{background:linear-gradient(135deg,#ff5c93,#b04cff)}.s2{background:linear-gradient(135deg,#12b886,#0b7f9c)}.s3{background:linear-gradient(135deg,#4c6ef5,#7048e8)}.s4{background:linear-gradient(135deg,#e8590c,#c2255c)}
+.orbit.sm .sat{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:11px}
+.core{position:absolute;inset:34%;display:grid;place-items:center;border-radius:50%;color:var(--gold);background:radial-gradient(circle,rgba(255,212,121,.35),transparent 70%);filter:drop-shadow(0 0 14px rgba(255,212,121,.8))}.core svg{width:78%;height:78%}
+.chip{position:absolute;padding:9px 15px;border-radius:18px;font-size:13px;white-space:nowrap;animation:float 6s ease-in-out infinite;box-shadow:0 14px 30px -12px #000}
+.c1{top:4%;left:-26%;border-radius:18px 18px 18px 5px;background:rgba(40,46,100,.85);border:1px solid var(--line)}.c2{bottom:6%;right:-24%;border-radius:18px 18px 5px 18px;background:linear-gradient(135deg,#0a8a6b,#0a6b8c);animation-delay:-3s}
+/* form */
+.tabs{position:relative;display:flex;background:rgba(6,9,19,.6);border:1px solid var(--line);padding:4px;border-radius:16px;margin:26px 0 6px}
+.tabs button{position:relative;flex:1;background:transparent;color:var(--muted);padding:11px;border-radius:12px;font-weight:600;transition:color .2s}.tabs button.active{color:#fff;background:linear-gradient(135deg,#7b5cff,#0fb88a)}
+@supports selector(:has(a)){.tabs button.active{background:none}.tabs::before{content:"";position:absolute;top:4px;bottom:4px;right:4px;width:calc(50% - 4px);border-radius:12px;background:linear-gradient(135deg,#7b5cff,#0fb88a);box-shadow:0 6px 18px -6px rgba(123,92,255,.9);transition:transform .35s cubic-bezier(.3,1.2,.4,1)}.tabs:has(#signupTab.active)::before{transform:translateX(-100%)}}
+label{display:block;font-size:13px;font-weight:500;color:#b9c4e6;margin:16px 0 8px}
+input{width:100%;padding:14px 46px 14px 14px;border:1px solid var(--line);background:rgba(6,9,19,.65) no-repeat right 15px center/18px;color:var(--text);border-radius:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:#66739a}input:focus{border-color:var(--mint);box-shadow:0 0 0 4px rgba(52,224,168,.14)}
+input:-webkit-autofill{-webkit-text-fill-color:var(--text);transition:background-color 600000s}
+#username{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b98c0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E")}#email{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b98c0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E")}#password{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b98c0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='3'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}#userSearch{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b98c0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")}
+.primary{position:relative;width:100%;margin-top:22px;padding:15px;border-radius:16px;font-weight:800;font-size:15px;color:#032a20;background:linear-gradient(135deg,#5ff0c0,#12c192);box-shadow:0 14px 34px -12px rgba(52,224,168,.8),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .15s,filter .2s}
+.primary:hover{filter:brightness(1.07)}.primary:active{transform:scale(.98)}.primary:disabled{cursor:wait;background:linear-gradient(110deg,#12c192 30%,#a999ff 50%,#12c192 70%) 0 0/250% 100%;animation:shine 1.2s linear infinite}
+.notice{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.9;margin-top:16px;padding:10px 14px;min-height:46px;border-radius:14px;background:rgba(255,255,255,.04);color:var(--muted)}
+.notice::before{content:"✦";color:var(--gold)}.notice.error{background:rgba(255,138,155,.1);color:var(--danger)}.notice.error::before{content:"!";font-weight:800;color:var(--danger)}.notice.ok{background:rgba(52,224,168,.1);color:#6ff0c4}.notice.ok::before{content:"✓";color:#6ff0c4}
+/* app */
+.app{width:100%;height:min(800px,calc(100vh - 48px));min-height:560px;display:grid;grid-template-columns:340px 1fr;background:rgba(9,13,28,.9)}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0;background:linear-gradient(180deg,rgba(30,36,80,.55),rgba(9,13,28,.3))}
+.sidehead{padding:20px;border-bottom:1px solid var(--line)}.sidehead .logo{width:44px;height:44px}.sidehead h1{font-size:22px}
+.me{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.me b{font-weight:700}.me small{display:block;color:var(--muted);margin-top:2px;font-size:12px}
+.ghost{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);color:#dbe4ff;padding:9px 13px;border-radius:12px;font-size:12px;transition:background .2s,color .2s}.ghost:hover{background:rgba(255,138,155,.18);color:#ffc2cb}.ghost .ic{width:15px;height:15px}
+.search{padding:14px}.search input{padding-block:12px}.users{overflow:auto;padding:0 10px 12px}
+.user{position:relative;width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:11px 12px;margin-bottom:2px;background:transparent;color:var(--text);border-radius:18px;transition:background .2s}.user:hover{background:rgba(255,255,255,.06)}
+.user.selected{background:linear-gradient(270deg,rgba(123,92,255,.32),rgba(52,224,168,.05))}.user.selected::before{content:"";position:absolute;right:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.avatar{position:relative;width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#7b5cff,#3f7cff);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -6px #000}
+.user:nth-child(6n+2) .avatar{background:linear-gradient(135deg,#12b886,#0b7f9c)}.user:nth-child(6n+3) .avatar{background:linear-gradient(135deg,#ff5c93,#b04cff)}.user:nth-child(6n+4) .avatar{background:linear-gradient(135deg,#e8590c,#c2255c)}.user:nth-child(6n+5) .avatar{background:linear-gradient(135deg,#4c6ef5,#7048e8)}.user:nth-child(6n) .avatar{background:linear-gradient(135deg,#15aabf,#1971c2)}
+.user:has(.dot.on) .avatar::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--mint);box-shadow:0 0 14px rgba(52,224,168,.6)}
+.usertext{min-width:0;flex:1}.usertext b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.usertext small{color:var(--muted);font-size:12px}.user:has(.dot.on) small{color:var(--mint)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5d6a8c;margin-left:6px}.dot.on{background:var(--mint);box-shadow:0 0 0 0 rgba(52,224,168,.7);animation:ping 2s infinite}
+.chat{position:relative;display:flex;flex-direction:column;min-width:0;background:radial-gradient(70% 50% at 70% 0,rgba(123,92,255,.16),transparent 70%),radial-gradient(60% 50% at 10% 100%,rgba(52,224,168,.1),transparent 70%)}
+.chat::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380'%3E%3Ccircle cx='123' cy='57' r='0.6' fill='%23fff' opacity='0.30'/%3E%3Ccircle cx='204' cy='139' r='0.6' fill='%23fff' opacity='0.84'/%3E%3Ccircle cx='82' cy='33' r='1.2' fill='%23fff' opacity='0.30'/%3E%3Ccircle cx='34' cy='161' r='1.5' fill='%23fff' opacity='0.33'/%3E%3Ccircle cx='85' cy='238' r='0.6' fill='%23fff' opacity='0.63'/%3E%3Ccircle cx='151' cy='371' r='0.6' fill='%23fff' opacity='0.61'/%3E%3Ccircle cx='51' cy='159' r='1.5' fill='%23fff' opacity='0.33'/%3E%3Ccircle cx='117' cy='310' r='0.8' fill='%23fff' opacity='0.32'/%3E%3Ccircle cx='217' cy='71' r='0.6' fill='%23fff' opacity='0.61'/%3E%3Ccircle cx='24' cy='23' r='0.8' fill='%23fff' opacity='0.57'/%3E%3Ccircle cx='202' cy='295' r='1.2' fill='%23fff' opacity='0.63'/%3E%3Ccircle cx='172' cy='114' r='0.8' fill='%23fff' opacity='0.70'/%3E%3Ccircle cx='93' cy='218' r='1.5' fill='%23fff' opacity='0.57'/%3E%3Ccircle cx='131' cy='171' r='1.5' fill='%23fff' opacity='0.89'/%3E%3Ccircle cx='45' cy='159' r='1' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='186' cy='15' r='0.6' fill='%23fff' opacity='0.75'/%3E%3Ccircle cx='218' cy='333' r='1' fill='%23fff' opacity='0.47'/%3E%3Ccircle cx='133' cy='189' r='1.2' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='36' cy='103' r='0.6' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='267' cy='246' r='1.2' fill='%23fff' opacity='0.43'/%3E%3Ccircle cx='147' cy='254' r='0.6' fill='%23fff' opacity='0.86'/%3E%3Ccircle cx='135' cy='232' r='1.2' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='292' cy='49' r='0.8' fill='%23fff' opacity='0.51'/%3E%3Ccircle cx='348' cy='189' r='0.8' fill='%23fff' opacity='0.54'/%3E%3Ccircle cx='209' cy='336' r='1.2' fill='%23fff' opacity='0.81'/%3E%3Ccircle cx='106' cy='158' r='1' fill='%23fff' opacity='0.69'/%3E%3Ccircle cx='145' cy='88' r='0.6' fill='%23fff' opacity='0.36'/%3E%3Ccircle cx='88' cy='89' r='1.2' fill='%23fff' opacity='0.79'/%3E%3Ccircle cx='69' cy='107' r='0.8' fill='%23fff' opacity='0.52'/%3E%3Ccircle cx='140' cy='215' r='0.8' fill='%23fff' opacity='0.70'/%3E%3Ccircle cx='196' cy='235' r='0.6' fill='%23fff' opacity='0.55'/%3E%3Ccircle cx='331' cy='362' r='1.5' fill='%23fff' opacity='0.51'/%3E%3Ccircle cx='152' cy='39' r='1.2' fill='%23fff' opacity='0.29'/%3E%3Ccircle cx='26' cy='79' r='0.8' fill='%23fff' opacity='0.32'/%3E%3Ccircle cx='228' cy='39' r='1.5' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='39' cy='138' r='0.6' fill='%23fff' opacity='0.30'/%3E%3Ccircle cx='79' cy='143' r='1' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='229' cy='180' r='0.6' fill='%23fff' opacity='0.80'/%3E%3Ccircle cx='377' cy='177' r='1.2' fill='%23fff' opacity='0.45'/%3E%3Ccircle cx='55' cy='285' r='1' fill='%23fff' opacity='0.56'/%3E%3Ccircle cx='263' cy='196' r='0.8' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='201' cy='56' r='1.5' fill='%23fff' opacity='0.84'/%3E%3Ccircle cx='288' cy='113' r='0.6' fill='%23fff' opacity='0.70'/%3E%3Ccircle cx='99' cy='139' r='0.8' fill='%23fff' opacity='0.48'/%3E%3Ccircle cx='85' cy='206' r='1.5' fill='%23fff' opacity='0.46'/%3E%3Ccircle cx='85' cy='308' r='0.8' fill='%23fff' opacity='0.77'/%3E%3Cpath d='M303 268Q303 275 310 275Q303 275 303 282Q303 275 296 275Q303 275 303 268Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M93 189Q93 196 100 196Q93 196 93 203Q93 196 86 196Q93 196 93 189Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M139 15Q139 22 146 22Q139 22 139 29Q139 22 132 22Q139 22 139 15Z' fill='%23ffd479' opacity='.85'/%3E%3Cpath d='M22 104Q22 111 29 111Q22 111 22 118Q22 111 15 111Q22 111 22 104Z' fill='%23ffd479' opacity='.85'/%3E%3C/svg%3E");background-size:380px;opacity:.28;pointer-events:none}.chat>*{position:relative}
+.chathead{height:78px;padding:14px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.035)}.chathead .avatar{width:46px;height:46px}.chathead b{display:block;font-size:16px}.chathead small{color:var(--muted);font-size:12.5px}
+.empty{flex:1;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;padding:24px;color:var(--muted);line-height:2}.empty b{display:block;color:var(--text);font-size:17px;margin-top:10px}.empty small{font-size:12.5px}
+.messages{flex:1;overflow:auto;padding:22px 26px;display:flex;flex-direction:column;gap:7px}
+.bubble{max-width:min(76%,540px);padding:10px 15px 7px;border-radius:20px 20px 6px 20px;background:linear-gradient(160deg,rgba(123,92,255,.28),rgba(255,255,255,.07));border:1px solid rgba(160,175,255,.18);align-self:flex-start;line-height:1.8;overflow-wrap:anywhere;animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+.bubble.mine{align-self:flex-end;border-radius:20px 20px 20px 6px;background:linear-gradient(135deg,#0a8a6b,#0a6b8c);border-color:rgba(52,224,168,.4);box-shadow:0 10px 26px -12px rgba(52,224,168,.7)}
+.bubble time{display:block;font-size:10.5px;color:rgba(238,242,255,.68);margin-top:2px;text-align:end}
+.composer{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:10px;background:rgba(6,9,19,.55)}.composer input{flex:1;min-width:0;padding:14px 22px;border-radius:999px;background-image:none}
+.send{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:800;color:#032a20;background:linear-gradient(135deg,#5ff0c0,#12c192);box-shadow:0 10px 26px -10px rgba(52,224,168,.9);transition:transform .15s}.send:active{transform:scale(.94)}.send:disabled{opacity:.5}.send .ic{transform:scaleX(-1)}
+.foot{padding:4px 18px 10px;color:rgba(154,167,199,.7);font-size:11px;text-align:center}
+@media(max-width:880px){.auth{grid-template-columns:1fr;width:calc(100% - 32px);max-width:460px}.art{display:none}.form{padding:30px 22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* messenger layout (Telegram/WhatsApp style) */
+html,body{height:100%}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
+body:has(#appView:not(.hidden)){overflow:hidden}
+.wrap:has(#appView:not(.hidden)){max-width:none;padding:0;min-height:0;height:100%}
+.app{height:100%;min-height:0;border-radius:0;box-shadow:none;grid-template-columns:minmax(300px,380px) 1fr;background:#080c1c}.app::before{display:none}
+.sidehead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 8px;border:0}.sidehead .brand{margin:0}.sidehead .logo{width:40px;height:40px;border-radius:14px}.sidehead .logo svg{width:22px;height:22px}.sidehead h1{font-size:21px}.sidehead .sub{display:none}
+.me{margin:0;padding:0;background:none;border:0;gap:6px}.who small{display:none}.who b{font-size:13px;font-weight:600;color:var(--muted)}.ghost{padding:10px;border-radius:50%}.ghost span{display:none}.ghost .ic{width:18px;height:18px}
+.search{padding:6px 14px 10px}.search input{border-radius:999px;padding-block:11px;background-color:rgba(255,255,255,.07);border-color:transparent}
+.users{padding:0}.user{border-radius:0;margin:0;padding:10px 16px;gap:14px}.user::after{content:"";position:absolute;bottom:0;right:82px;left:0;height:1px;background:rgba(160,175,255,.08)}
+.avatar{width:52px;height:52px;font-size:19px}.usertext b{font-size:15.5px}.usertext small{font-size:12.5px}
+.chathead{height:auto;min-height:62px;padding:8px 14px;gap:10px;background:rgba(12,17,36,.94)}.chathead .avatar{width:42px;height:42px;font-size:16px}
+.back{display:none;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:transparent;color:#dbe4ff}.back:active{background:rgba(255,255,255,.1)}.back .ic{width:24px;height:24px}
+.messages{padding:12px 16px;gap:2px}
+.bubble{position:relative;max-width:min(78%,520px);padding:7px 12px 5px;margin-top:6px;border:0;box-shadow:none;background:#1c2342;border-radius:18px 18px 18px 4px;align-self:flex-end}
+.bubble.mine{align-self:flex-start;background:linear-gradient(135deg,#0a8a6b,#0a6b8c);border-radius:18px 18px 4px 18px}
+.bubble::after{content:"";position:absolute;bottom:0;left:-7px;width:9px;height:13px;background:#1c2342;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.bubble.mine::after{left:auto;right:-7px;background:#0a6b8c;clip-path:polygon(0 0,100% 100%,0 100%)}
+.bubble.mine+.bubble.mine,.bubble:not(.mine)+.bubble:not(.mine){margin-top:0}
+.bubble.mine:has(+.bubble.mine),.bubble:not(.mine):has(+.bubble:not(.mine)){border-radius:18px}
+.bubble.mine:has(+.bubble.mine)::after,.bubble:not(.mine):has(+.bubble:not(.mine))::after{display:none}
+.bubble time{margin-top:0;opacity:.75}
+.composer{padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:transparent;border:0;gap:8px;align-items:flex-end}.composer input{min-height:50px;border-radius:26px;background-color:#171d3a;border-color:transparent;font-size:16px}
+.send{width:50px;height:50px;min-height:0;padding:0;justify-content:center;flex:none}.send span{display:none}.send .ic{width:21px;height:21px}
+@media(max-width:700px){
+.wrap:has(#appView:not(.hidden)){height:0}
+.app{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);display:block;overflow:hidden}
+.side,.chat{position:absolute;inset:0;width:100%;background-color:#080c1c;transition:transform .3s cubic-bezier(.3,.9,.3,1),opacity .3s,visibility 0s}
+.side{border:0}.back{display:grid}.foot{display:none}
+.app[data-view=list] .chat{transform:translateX(-100%);visibility:hidden;transition:transform .3s cubic-bezier(.3,.9,.3,1),visibility 0s .3s}
+.app[data-view=chat] .side{transform:translateX(28%);opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.3,.9,.3,1),opacity .3s,visibility 0s .3s}
+.sidehead{padding:calc(10px + env(safe-area-inset-top)) 14px 6px}.chathead{padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
+.search input{font-size:16px}.user.selected{background:none}.user.selected::before{display:none}.messages{padding:10px 12px}.bubble{max-width:84%}.orbit.sm{width:160px}
+}
+
+.section-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 12px 9px}.section-tab{padding:9px 5px;border-radius:12px;background:rgba(255,255,255,.045);color:var(--muted);font-size:12px;border:1px solid transparent}.section-tab.active{background:linear-gradient(135deg,rgba(52,224,168,.16),rgba(123,92,255,.16));color:#eafff8;border-color:rgba(52,224,168,.22)}
+.list-tools{display:flex;align-items:center;justify-content:space-between;padding:2px 16px 8px;color:var(--muted);font-size:11px}.mini-action{padding:7px 11px;border-radius:999px;color:#052a20;background:linear-gradient(135deg,#5ff0c0,#12c192);font-size:11px;font-weight:800}.group-row{display:flex;align-items:center;gap:12px;padding:11px 15px;width:100%;text-align:right;background:transparent;color:var(--text);border-bottom:1px solid rgba(160,175,255,.07)}.group-row:hover,.group-row.selected{background:rgba(123,92,255,.12)}.group-icon{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(52,224,168,.25),rgba(123,92,255,.3));font-size:20px}.group-copy{min-width:0;flex:1}.group-copy b{display:block;font-size:14px}.group-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.privacy-pill{font-size:10px;color:var(--mint);border:1px solid rgba(52,224,168,.25);padding:3px 7px;border-radius:99px}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(2,4,12,.76);backdrop-filter:blur(14px);display:grid;place-items:center;padding:18px}.modal-card{position:relative;width:min(440px,100%);max-height:min(85dvh,720px);overflow:auto;padding:26px;border-radius:26px;border:1px solid rgba(160,175,255,.2);background:linear-gradient(145deg,#141a36,#0b1021);box-shadow:0 30px 100px #0009}.modal-card h2{font-size:23px;margin-top:5px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--mint);font-weight:800}.modal-desc{font-size:12px;margin:6px 0 16px}.modal-card label{display:block;margin:13px 0 6px;font-size:12px;color:#c5cce4}.modal-card input,.modal-card select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#090e20;color:var(--text);outline:none}.modal-card .primary{width:100%;margin-top:18px;border-radius:13px;padding:13px}.modal-close{position:absolute;left:15px;top:13px;background:rgba(255,255,255,.08);color:white;width:32px;height:32px;border-radius:50%;font-size:22px}.invite-users{max-height:300px;overflow:auto;margin-top:12px}.invite-user{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:13px}.invite-user button{background:rgba(52,224,168,.14);color:var(--mint);border:1px solid rgba(52,224,168,.25);padding:6px 12px;border-radius:99px;font-size:11px}.toast-stack{position:fixed;z-index:40;top:calc(12px + env(safe-area-inset-top));left:12px;display:grid;gap:8px;width:min(340px,calc(100vw - 24px));pointer-events:none}.toast{pointer-events:auto;background:rgba(15,22,43,.96);border:1px solid rgba(52,224,168,.28);box-shadow:0 12px 40px #0008;padding:12px 14px;border-radius:16px;animation:pop .25s ease}.toast b{display:block;font-size:13px}.toast small{color:var(--muted);font-size:11px}.notice-settings{font-size:11px;color:var(--muted);padding:8px 14px}.chathead-actions{margin-right:auto;display:flex;gap:7px}.chat-action{background:rgba(255,255,255,.07);color:#e9edff;border:1px solid var(--line);padding:8px 11px;border-radius:99px;font-size:11px}.me-avatar{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-size:13px;background:linear-gradient(135deg,#7b5cff,#12b886)}.profile-open{background:rgba(52,224,168,.10);color:var(--mint);border:1px solid rgba(52,224,168,.22);padding:7px 10px;border-radius:99px;font-size:11px}.profile-avatar-preview{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin:10px auto;border:2px solid rgba(52,224,168,.5);background:#24294a}.profile-fields textarea{width:100%;min-height:84px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#090e20;color:var(--text);font:inherit}.bubble .sender-name{font-size:10px;color:#83e9ca;font-weight:800;margin-bottom:3px}.profile-sender{display:block;padding:0;border:0;background:transparent;text-align:right;cursor:pointer}.chathead .avatar img,.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+@media(max-width:700px){.section-tabs{padding-inline:10px}.list-tools{padding-inline:12px}.group-row{padding:10px 12px}.group-icon{width:44px;height:44px}.modal-card{padding:24px 19px}}
+
+
+.chat-title{min-width:0;display:flex;flex-direction:column;gap:2px}.chat-title b{cursor:default}.attach-media{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(123,92,255,.18);border:1px solid rgba(160,175,255,.2);color:#dcd5ff;font-size:25px;line-height:1}.composer{display:flex;align-items:center}.media-preview{display:block;max-width:min(100%,360px);max-height:340px;border-radius:12px;margin:4px 0;object-fit:contain}.bubble video{display:block;width:min(100%,360px);max-height:340px;border-radius:12px;margin:4px 0;background:#050711}.bubble .media-name{display:block;font-size:11px;opacity:.8;margin-top:3px;overflow-wrap:anywhere}.public-profile-card{text-align:center}.public-profile-name{margin:8px 0 2px}.public-profile-bio{margin:18px 0 4px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.public-profile-card .profile-avatar-preview{width:104px;height:104px}.chathead .chat-action{flex:none}
+@media(max-width:700px){.chathead .chat-action{font-size:10px;padding:7px 8px}.attach-media{width:42px;height:42px}.composer input{min-width:0}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.8-10.2-11-11C7.2 11.2 11.2 7.2 12 1z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+<div class="sky" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><div class="st s1"></div><div class="st s2"></div></div>
+<div class="wrap">
+  <section id="authView" class="auth">
+    <div class="form">
+      <div class="brand"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><use href="#star"/></svg></div><div><h1>ChatBox</h1><p class="muted sub">یک گفت‌وگوی ساده، سریع و آنلاین</p></div></div>
+      <div class="tabs"><button id="loginTab" class="active" type="button">ورود</button><button id="signupTab" type="button">ثبت‌نام</button></div>
+      <form id="authForm">
+        <div id="usernameField" class="hidden"><label for="username">نام کاربری</label><input id="username" autocomplete="username" maxlength="24" placeholder="مثلاً ali_123"></div>
+        <label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+        <label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="حداقل ۶ کاراکتر">
+        <button id="authButton" class="primary" type="submit">ورود به حساب</button>
+      </form>
+      <div id="authNotice" class="notice" role="status">برای شروع وارد حساب خودت شو یا ثبت‌نام کن.</div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div style="position:relative"><div class="orbit " aria-hidden="true"><div class="ring"><b class="sat s1">م</b></div><div class="ring"><b class="sat s2">A</b><b class="sat s3 b">ع</b></div><div class="ring"><b class="sat s4">S</b></div><div class="core"><svg viewBox="0 0 24 24"><use href="#star"/></svg></div></div><span class="chip c1">امشب هستی؟</span><span class="chip c2">آره، پایه‌ام ✦</span></div>
+      <h2>پیام بده، همان لحظه می‌رسد.</h2>
+      <p class="muted">با دوستانت خصوصی گفت‌وگو کن و ببین چه کسی همین الان آنلاین است.</p>
+      <div class="feat"><span><svg class="ic"><use href="#i-bolt"/></svg>لحظه‌ای</span><span><svg class="ic"><use href="#i-shield"/></svg>خصوصی</span><span><svg class="ic"><use href="#i-users"/></svg>وضعیت آنلاین</span></div>
+    </div>
+  </section>
+
+  <section id="appView" class="app hidden" data-view="list">
+    <aside class="side">
+      <div class="sidehead">
+        <div class="brand"><div class="logo"><svg class="ic" viewBox="0 0 24 24"><use href="#star"/></svg></div><div><h1>ChatBox</h1><p class="muted sub">پیام‌رسان آنلاین</p></div></div>
+        <div class="me"><div id="myAvatar" class="me-avatar">✦</div><div class="who"><b id="myName">کاربر</b><small>حساب شما</small></div><button id="editProfileBtn" class="profile-open" type="button">پروفایل من ✎</button><button id="logoutBtn" class="ghost" type="button" aria-label="خروج"><svg class="ic"><use href="#i-out"/></svg><span>خروج</span></button></div>
+      </div>
+      <div class="search"><input id="userSearch" placeholder="جست‌وجوی نام کاربری..." autocomplete="off"></div>
+      <div class="section-tabs"><button id="peopleTab" class="section-tab active" type="button">گفت‌وگوها</button><button id="groupsTab" class="section-tab" type="button">گروه‌ها</button><button id="discoverTab" class="section-tab" type="button">کشف گروه</button></div>
+      <div class="list-tools"><span id="listCaption">کاربران</span><button id="createGroupBtn" class="mini-action" type="button">＋ ساخت گروه</button></div>
+      <div id="usersList" class="users"></div>
+      <div id="groupsList" class="users hidden"></div>
+      <div id="discoverList" class="users hidden"></div>
+    </aside>
+    <main class="chat">
+      <header class="chathead"><button id="backBtn" class="back" type="button" aria-label="بازگشت"><svg class="ic"><use href="#i-back"/></svg></button><div id="chatAvatar" class="avatar">?</div><div class="chat-title"><b id="chatName">یک گفتگو انتخاب کن</b><small id="chatStatus">برای شروع، کاربری را انتخاب کن</small></div><button id="viewProfileBtn" class="chat-action hidden" type="button">مشاهده پروفایل</button></header>
+      <div id="emptyState" class="empty"><div><div class="orbit sm" aria-hidden="true"><div class="ring"><b class="sat s1">م</b></div><div class="ring"><b class="sat s2">A</b><b class="sat s3 b">ع</b></div><div class="ring"><b class="sat s4">S</b></div><div class="core"><svg viewBox="0 0 24 24"><use href="#star"/></svg></div></div><b>از فهرست کاربران، یک نفر را انتخاب کن</b><small>پیام‌ها فقط برای فرستنده و گیرنده قابل مشاهده‌اند.</small></div></div>
+      <div id="messages" class="messages hidden"></div>
+      <form id="composer" class="composer hidden"><input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden><button id="attachMediaBtn" class="attach-media" type="button" aria-label="ارسال عکس یا ویدیو">＋</button><input id="messageInput" maxlength="4000" placeholder="پیامت رو بنویس..." autocomplete="off"><button class="send" type="submit" aria-label="ارسال"><svg class="ic"><use href="#i-send"/></svg><span>ارسال</span></button></form>
+      <div class="foot">ChatBox · گفت‌وگوی خصوصی و گروهی</div>
+    </main>
+    <div id="groupModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+      <form id="groupForm" class="modal-card"><button id="closeGroupModal" class="modal-close" type="button" aria-label="بستن">×</button><div class="eyebrow">CHATBOX COMMUNITY</div><h2 id="groupModalTitle">ساخت گروه جدید</h2><p class="muted modal-desc">فضای خودت را بساز و دوستانت را دعوت کن.</p>
+        <label for="groupName">نام گروه</label><input id="groupName" maxlength="50" minlength="2" required placeholder="مثلاً دوستان نزدیک">
+        <label for="groupDescription">توضیحات</label><input id="groupDescription" maxlength="180" placeholder="درباره گروه بنویس...">
+        <label for="groupPrivacy">نوع گروه</label><select id="groupPrivacy"><option value="true">عمومی · قابل مشاهده برای همه</option><option value="false">خصوصی · فقط با دعوت</option></select>
+        <button class="primary" type="submit">ساخت گروه ✦</button><p id="groupNotice" class="notice" role="status"></p>
+      </form>
+    </div>
+    <div id="inviteModal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><button id="closeInviteModal" class="modal-close" type="button">×</button><div class="eyebrow">GROUP MEMBERS</div><h2>دعوت اعضا</h2><p class="muted modal-desc">نام کاربری افراد را انتخاب کن.</p><input id="inviteSearch" placeholder="جست‌وجوی نام کاربری"><div id="inviteUsers" class="invite-users"></div><p id="inviteNotice" class="notice"></p></div></div>
+    <div id="publicProfileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="publicProfileName"><div class="modal-card public-profile-card"><button id="closePublicProfile" class="modal-close" type="button" aria-label="بستن">×</button><div class="eyebrow">CHATBOX PROFILE</div><img id="publicProfileAvatar" class="profile-avatar-preview" alt="عکس پروفایل"><h2 id="publicProfileName" class="public-profile-name">کاربر</h2><p id="publicProfileUsername" class="muted"></p><p id="publicProfileBio" class="public-profile-bio">هنوز توضیحی ننوشته است.</p></div></div>
+    <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <form id="profileForm" class="modal-card profile-fields"><button id="closeProfileModal" class="modal-close" type="button" aria-label="بستن">×</button><div class="eyebrow">YOUR CHATBOX IDENTITY</div><h2 id="profileModalTitle">پروفایل من</h2><p class="muted modal-desc">اطلاعاتی که دوستانت در ChatBox می‌بینند.</p>
+        <img id="avatarPreview" class="profile-avatar-preview" alt="پیش‌نمایش تصویر پروفایل" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='40' fill='%23242b50'/%3E%3Ctext x='40' y='51' text-anchor='middle' font-size='32' fill='white'%3E✦%3C/text%3E%3C/svg%3E">
+        <label for="profileAvatarFile">تصویر پروفایل</label><input id="profileAvatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+        <label for="profileDisplayName">نام نمایشی</label><input id="profileDisplayName" maxlength="40" placeholder="مثلاً عرفان">
+        <label for="profileBio">درباره من</label><textarea id="profileBio" maxlength="180" placeholder="چند کلمه درباره خودت..."></textarea>
+        <label for="profileUsername">نام کاربری (شناسه ورود/جست‌وجو)</label><input id="profileUsername" disabled>
+        <button class="primary" type="submit">ذخیره تغییرات ✦</button><p id="profileNotice" class="notice" role="status"></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://fdbzspnhefeociywjoai.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_U-qgzGwXd2ca3iuV1gQRsw_DM1FnfOt";
+  const { createClient } = window.supabase;
+  const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+  const $ = id => document.getElementById(id);
+  let mode = "login", currentUser = null, currentProfile = null, selectedUser = null;
+  let messageChannel = null, presenceChannel = null, groupChannel = null, onlineIds = new Set(), allProfiles = [];
+  let activeSection = "people", selectedGroup = null, myGroups = [], publicGroups = [], notificationReady = false;
+  const profileCache = new Map();
+
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+  const setNotice = (message, type="") => {
+    $("authNotice").textContent = message;
+    $("authNotice").className = "notice " + type;
+  };
+  const setMode = next => {
+    mode = next;
+    $("loginTab").classList.toggle("active", mode === "login");
+    $("signupTab").classList.toggle("active", mode === "signup");
+    $("usernameField").classList.toggle("hidden", mode !== "signup");
+    $("authButton").textContent = mode === "login" ? "ورود به حساب" : "ساخت حساب";
+    $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
+    setNotice(mode === "login" ? "ایمیلت و رمز عبورت رو وارد کن." : "یک نام کاربری یکتا انتخاب کن.");
+  };
+  $("loginTab").addEventListener("click", () => setMode("login"));
+  $("signupTab").addEventListener("click", () => setMode("signup"));
+
+  $("authForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("authButton");
+    button.disabled = true;
+    setNotice("لطفاً صبر کن...");
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    try {
+      if (mode === "signup") {
+        const username = $("username").value.trim().toLowerCase();
+        if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+          setNotice("نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط باشد.", "error");
+          return;
+        }
+        const { data, error } = await db.auth.signUp({
+          email, password, options: { data: { username } }
+        });
+        if (error) throw error;
+        if (data.session) {
+          setNotice("حساب ساخته شد. در حال ورود...", "ok");
+        } else {
+          setNotice("حساب ساخته شد. ایمیلت رو برای تأیید باز کن؛ سپس وارد شو.", "ok");
+          setMode("login");
+        }
+      } else {
+        const { error } = await db.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      }
+    } catch (error) {
+      setNotice(error.message || "خطایی رخ داد.", "error");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  const displayName = p => (p?.display_name || p?.username || "کاربر").trim();
+  function setAvatar(el, profile) {
+    if (!el) return;
+    el.textContent = "";
+    if (profile?.avatar_url) { const img=document.createElement("img"); img.src=profile.avatar_url; img.alt=""; img.referrerPolicy="no-referrer"; el.append(img); }
+    else el.textContent = displayName(profile).slice(0,1).toUpperCase();
+  }
+  function setProfilePreview(profile) {
+    const preview = $("avatarPreview");
+    const name = displayName(profile).slice(0, 1).toUpperCase() || "✦";
+    if (profile?.avatar_url) {
+      preview.src = profile.avatar_url;
+    } else {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#242b50"/><text x="40" y="53" text-anchor="middle" font-size="36" fill="white">${escapeHtml(name)}</text></svg>`;
+      preview.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+  }
+  async function loadMyProfile() {
+    const { data, error } = await db.from("profiles").select("id, username, display_name, bio, avatar_url").eq("id", currentUser.id).maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error("پروفایل پیدا نشد. تأیید ایمیل و اجرای Trigger ثبت‌نام را بررسی کن.");
+    currentProfile = data; profileCache.set(data.id,data);
+    $("myName").textContent = displayName(data); setAvatar($("myAvatar"),data);
+    $("profileDisplayName").value = data.display_name || ""; $("profileBio").value = data.bio || ""; $("profileUsername").value = data.username || "";
+    setProfilePreview(data);
+  }
+
+  async function loadProfiles() {
+    const term = $("userSearch").value.trim();
+    let query = db.from("profiles").select("id, username, display_name, bio, avatar_url").neq("id", currentUser.id).order("username").limit(100);
+    if (term) query = query.ilike("username", `%${term}%`);
+    const { data, error } = await query;
+    if (error) throw error;
+    allProfiles = data || []; allProfiles.forEach(p=>profileCache.set(p.id,p));
+    renderProfiles();
+  }
+
+  function renderProfiles() {
+    const list = $("usersList");
+    if (!allProfiles.length) {
+      list.innerHTML = '<p class="muted" style="font-size:12px;text-align:center;padding:18px">کاربری پیدا نشد.</p>';
+      return;
+    }
+    list.innerHTML = allProfiles.map(profile => `
+      <button class="user ${selectedUser?.id === profile.id ? "selected" : ""}" data-id="${escapeHtml(profile.id)}" type="button">
+        <span class="avatar" data-avatar-id="${escapeHtml(profile.id)}">${escapeHtml(displayName(profile).slice(0,1).toUpperCase())}</span>
+        <span class="usertext"><b>${escapeHtml(displayName(profile))}</b><small>@${escapeHtml(profile.username)} · <i class="dot ${onlineIds.has(profile.id) ? "on" : ""}"></i>${onlineIds.has(profile.id) ? "آنلاین" : "برای گفتگو"}</small></span>
+      </button>`).join("");
+    list.querySelectorAll(".user").forEach(button => { const p=allProfiles.find(x=>x.id===button.dataset.id); if(p) setAvatar(button.querySelector(".avatar"),p); button.addEventListener("click", () => { const profile=allProfiles.find(item=>item.id===button.dataset.id); if(profile) openConversation(profile); }); });
+  }
+
+  function appendMediaContent(container, message) {
+    if (!message.media_path && !message.media_url) {
+      const content=document.createElement("div"); content.textContent=message.content||""; container.append(content); return;
+    }
+    const holder=document.createElement("div"); holder.textContent="در حال بارگذاری رسانه..."; container.append(holder);
+    (async()=>{
+      let url=message.media_url||"";
+      if(message.media_path){const {data,error}=await db.storage.from("chat-media").createSignedUrl(message.media_path,3600);if(error)throw error;url=data.signedUrl;}
+      holder.textContent="";
+      if ((message.media_type||"").startsWith("image/")) {
+        const img=document.createElement("img"); img.src=url; img.alt=message.file_name||"تصویر ارسالی"; img.className="media-preview"; img.loading="lazy"; holder.append(img);
+      } else if ((message.media_type||"").startsWith("video/")) {
+        const video=document.createElement("video"); video.src=url; video.controls=true; video.playsInline=true; holder.append(video);
+      } else { const link=document.createElement("a"); link.href=url; link.target="_blank"; link.rel="noopener"; link.textContent=message.file_name||"دریافت فایل"; holder.append(link); }
+    })().catch(err=>{holder.textContent="نمایش فایل ممکن نیست: "+(err.message||"خطا");});
+    if(message.content && message.content!==message.file_name){const caption=document.createElement("div");caption.textContent=message.content;container.append(caption);}
+    if(message.file_name){const name=document.createElement("small");name.className="media-name";name.textContent=message.file_name;container.append(name);}
+  }
+  function addMessage(message) {
+    if (!selectedUser) return;
+    const belongs = (message.sender_id === currentUser.id && message.receiver_id === selectedUser.id) ||
+                    (message.sender_id === selectedUser.id && message.receiver_id === currentUser.id);
+    if (!belongs || $("messages").querySelector(`[data-message-id="${message.id}"]`)) return;
+    const mine = message.sender_id === currentUser.id;
+    const bubble = document.createElement("div"); bubble.className = "bubble" + (mine ? " mine" : ""); bubble.dataset.messageId = message.id;
+    appendMediaContent(bubble,message);
+    const time = document.createElement("time"); time.textContent = new Date(message.created_at).toLocaleTimeString("fa-IR", {hour:"2-digit", minute:"2-digit"});
+    bubble.append(time); $("messages").appendChild(bubble); $("messages").scrollTop = $("messages").scrollHeight;
+  }
+
+  async function loadMessages() {
+    if (!selectedUser) return;
+    $("messages").innerHTML = "";
+    const { data, error } = await db.from("messages").select("id,sender_id,receiver_id,content,media_path,media_url,media_type,file_name,created_at")
+      .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${selectedUser.id}),and(sender_id.eq.${selectedUser.id},receiver_id.eq.${currentUser.id})`)
+      .order("created_at", { ascending: true }).limit(200);
+    if (error) throw error;
+    (data || []).forEach(addMessage);
+  }
+
+  async function openConversation(profile) {
+    selectedGroup = null;
+    selectedUser = profile;
+    $("emptyState").classList.add("hidden");
+    $("messages").classList.remove("hidden");
+    $("composer").classList.remove("hidden");
+    $("chatName").textContent = displayName(profile);
+    setAvatar($("chatAvatar"),profile);
+    $("chatStatus").textContent = (onlineIds.has(profile.id) ? "آنلاین" : "گفت‌وگوی خصوصی") + (profile.bio ? " · " + profile.bio : "");
+    $("viewProfileBtn").classList.remove("hidden");
+    document.getElementById("groupHeadActions")?.remove();
+    renderProfiles();
+    try { await loadMessages(); }
+    catch (error) { alert("دریافت پیام‌ها ناموفق بود: " + error.message); }
+    $("messageInput").focus();
+  }
+
+  async function uploadChatMedia(file) {
+    if(!file) return null;
+    const allowed=["image/jpeg","image/png","image/webp","image/gif","video/mp4","video/webm","video/quicktime"].includes(file.type);
+    if(!allowed) throw new Error("فرمت مجاز: JPG، PNG، WEBP، GIF، MP4، WEBM یا MOV.");
+    if(file.size>25*1024*1024) throw new Error("حجم فایل باید کمتر از ۲۵ مگابایت باشد.");
+    const safeName=(file.name||"media").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-90);
+    const path=`${currentUser.id}/${Date.now()}-${safeName}`;
+    const {error}=await db.storage.from("chat-media").upload(path,file,{upsert:false,contentType:file.type});
+    if(error) throw error;
+    return {media_path:path,media_type:file.type,file_name:file.name||safeName};
+  }
+  $("attachMediaBtn").addEventListener("click",()=>$("mediaFile").click());
+  $("mediaFile").addEventListener("change",()=>{const f=$("mediaFile").files[0];if(f) toast("فایل انتخاب شد",f.name+" · برای ارسال دکمه ارسال را بزن.");});
+  $("composer").addEventListener("submit", async event => {
+    event.preventDefault();
+    const content = $("messageInput").value.trim(), file=$("mediaFile").files[0];
+    if ((!content&&!file) || (!selectedUser && !selectedGroup)) return;
+    const sendButton = $("composer").querySelector("button.send"); sendButton.disabled = true;
+    try {
+      const media=await uploadChatMedia(file);
+      if (selectedGroup) {
+        const payload={group_id:selectedGroup.id,sender_id:currentUser.id,content:content||(media?.file_name||"رسانه"),...(media||{})};
+        const { data, error } = await db.from("group_messages").insert(payload).select("id,group_id,sender_id,content,media_path,media_url,media_type,file_name,created_at").single();
+        if (error) throw error; addGroupMessage(data);
+      } else {
+        const payload={sender_id:currentUser.id,receiver_id:selectedUser.id,content:content||(media?.file_name||"رسانه"),...(media||{})};
+        const { data, error } = await db.from("messages").insert(payload).select("id,sender_id,receiver_id,content,media_path,media_url,media_type,file_name,created_at").single();
+        if (error) throw error; addMessage(data);
+      }
+      $("messageInput").value = ""; $("mediaFile").value="";
+    } catch (error) { alert("ارسال پیام ناموفق بود: " + error.message); }
+    finally { sendButton.disabled = false; $("messageInput").focus(); }
+  });
+
+  function toast(title, body) {
+    const stack = $("toastStack"); if (!stack) return;
+    const el = document.createElement("div"); el.className="toast";
+    const b=document.createElement("b"), small=document.createElement("small"); b.textContent=title; small.textContent=body||"پیام جدید دریافت شد"; el.append(b,small); stack.append(el);
+    setTimeout(()=>el.remove(),5500);
+    if (document.hidden && notificationReady && "Notification" in window && Notification.permission === "granted") {
+      try { new Notification(title,{body,tag:"chatbox-"+Date.now()}); } catch(e) {}
+    }
+  }
+  async function enableNotifications() {
+    if (!("Notification" in window)) { toast("اعلان پشتیبانی نمی‌شود","این مرورگر اعلان وب را پشتیبانی نمی‌کند."); return; }
+    const permission=await Notification.requestPermission();
+    notificationReady=permission==="granted";
+    toast(notificationReady?"اعلان‌ها فعال شدند":"اعلان‌ها فعال نشدند",notificationReady?"هنگام دریافت پیام جدید باخبر می‌شوی.":"اجازه اعلان را از تنظیمات مرورگر فعال کن.");
+    if ("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  }
+  function showSection(section) {
+    activeSection=section;
+    ["peopleTab","groupsTab","discoverTab"].forEach((id,i)=>$(id).classList.toggle("active",["people","groups","discover"][i]===section));
+    $("usersList").classList.toggle("hidden",section!=="people"); $("groupsList").classList.toggle("hidden",section!=="groups"); $("discoverList").classList.toggle("hidden",section!=="discover");
+    $("userSearch").placeholder=section==="people"?"جست‌وجوی نام کاربری...":"جست‌وجوی گروه...";
+    $("listCaption").textContent=section==="people"?"کاربران":section==="groups"?"گروه‌های من":"گروه‌های عمومی";
+    $("createGroupBtn").classList.toggle("hidden",section==="people");
+    if(section==="groups") loadMyGroups().catch(e=>toast("خطا در گروه‌ها",e.message));
+    if(section==="discover") loadPublicGroups().catch(e=>toast("خطا در کشف گروه‌ها",e.message));
+  }
+  function renderGroupList(target, groups, mine) {
+    const el=$(target);
+    if(!groups.length){el.innerHTML='<div class="empty" style="min-height:180px"><b>هنوز گروهی نیست</b><small>یک گروه بساز یا گروه عمومی پیدا کن.</small></div>';return;}
+    el.innerHTML=groups.map(g=>`<button class="group-row ${selectedGroup?.id===g.id?'selected':''}" data-group="${escapeHtml(g.id)}" type="button"><span class="group-icon">✦</span><span class="group-copy"><b>${escapeHtml(g.name)}</b><small>${escapeHtml(g.description||'گفت‌وگوی گروهی')} · ${g.is_public?'عمومی':'خصوصی'}</small></span><span class="privacy-pill">${mine?'عضو':'مشاهده'}</span></button>`).join("");
+    el.querySelectorAll("[data-group]").forEach(btn=>btn.addEventListener("click",()=>{const g=groups.find(x=>x.id===btn.dataset.group); if(g) mine?openGroup(g):joinPublicGroup(g);}));
+  }
+  async function loadMyGroups(){
+    const {data:members,error}=await db.from("group_members").select("group_id,role").eq("user_id",currentUser.id); if(error) throw error;
+    const ids=(members||[]).map(x=>x.group_id); if(!ids.length){myGroups=[];renderGroupList("groupsList",[],true);return;}
+    const {data,error:e}=await db.from("chat_groups").select("id,name,description,is_public,owner_id,created_at").in("id",ids).order("created_at",{ascending:false}); if(e) throw e;
+    myGroups=data||[]; renderGroupList("groupsList",myGroups,true);
+  }
+  async function loadPublicGroups(){
+    const term=$("userSearch").value.trim(); let q=db.from("chat_groups").select("id,name,description,is_public,owner_id,created_at").eq("is_public",true).order("created_at",{ascending:false}).limit(100);
+    if(term) q=q.ilike("name",`%${term}%`); const {data,error}=await q; if(error) throw error;
+    const mine=new Set(myGroups.map(g=>g.id)); publicGroups=(data||[]).filter(g=>!mine.has(g.id)); renderGroupList("discoverList",publicGroups,false);
+  }
+  async function joinPublicGroup(g){
+    const {error}=await db.from("group_members").insert({group_id:g.id,user_id:currentUser.id,role:"member"});
+    if(error && !String(error.message).includes("duplicate")){toast("عضویت انجام نشد",error.message);return;}
+    toast("به گروه پیوستی",g.name); await loadMyGroups(); await openGroup(g);
+  }
+  async function fetchProfilesByIds(ids){
+    const missing=[...new Set(ids)].filter(id=>id&&!profileCache.has(id));
+    if(missing.length){const {data,error}=await db.from("profiles").select("id,username,display_name,bio,avatar_url").in("id",missing);if(error)throw error;(data||[]).forEach(p=>profileCache.set(p.id,p));}
+    return ids.map(id=>profileCache.get(id)).filter(Boolean);
+  }
+  async function refreshGroupRoster(g){
+    const {data,error}=await db.from("group_members").select("user_id").eq("group_id",g.id);
+    if(error){$("chatStatus").textContent=(g.is_public?"عمومی":"خصوصی")+" · گفت‌وگوی اعضا";return;}
+    const people=await fetchProfilesByIds((data||[]).map(x=>x.user_id)); const names=people.map(displayName);
+    $("chatStatus").textContent=`${g.is_public?"عمومی":"خصوصی"} · ${people.length} عضو${names.length?" · "+names.slice(0,4).join("، "):""}${names.length>4?" و ...":""}`;
+  }
+  async function openGroup(g){
+    selectedUser=null; selectedGroup=g; $("emptyState").classList.add("hidden"); $("messages").classList.remove("hidden"); $("composer").classList.remove("hidden");
+    $("chatName").textContent=g.name; $("chatAvatar").textContent="✦"; $("viewProfileBtn").classList.add("hidden");
+    const isOwner=g.owner_id===currentUser.id; let actions=document.getElementById("groupHeadActions");
+    if(!actions){actions=document.createElement("div");actions.id="groupHeadActions";actions.className="chathead-actions";$("chatName").parentElement.parentElement.append(actions);}
+    actions.innerHTML=(isOwner?'<button id="inviteGroupBtn" class="chat-action" type="button">دعوت اعضا ＋</button>':'')+'<button id="notifyEnableBtn" class="chat-action" type="button">اعلان‌ها 🔔</button>';
+    if(isOwner) $("inviteGroupBtn").onclick=()=>openInvite(g); $("notifyEnableBtn").onclick=enableNotifications;
+    await refreshGroupRoster(g);
+    $("messages").innerHTML=""; const {data,error}=await db.from("group_messages").select("id,group_id,sender_id,content,media_path,media_url,media_type,file_name,created_at").eq("group_id",g.id).order("created_at",{ascending:true}).limit(200);
+    if(error){toast("خطا در دریافت پیام‌ها",error.message);return;}
+    await fetchProfilesByIds((data||[]).map(m=>m.sender_id)); (data||[]).forEach(addGroupMessage); $("messageInput").focus();
+    if(window.matchMedia("(max-width:700px)").matches){const app=$("appView");app.dataset.view="chat";history.pushState({chat:1},"");}
+  }
+  function addGroupMessage(m){
+    if(!selectedGroup||m.group_id!==selectedGroup.id||$("messages").querySelector(`[data-message-id="${m.id}"]`)) return;
+    const mine=m.sender_id===currentUser.id, bubble=document.createElement("div");bubble.className="bubble"+(mine?" mine":"");bubble.dataset.messageId=m.id;
+    if(!mine){const sender=document.createElement("button");sender.type="button";sender.className="sender-name profile-sender";const p=profileCache.get(m.sender_id);sender.textContent=displayName(p)+(p?.username?" · @"+p.username:"");sender.addEventListener("click",()=>showPublicProfile(m.sender_id));bubble.append(sender);}
+    appendMediaContent(bubble,m); const time=document.createElement("time");time.textContent=new Date(m.created_at).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});
+    bubble.append(time);$("messages").append(bubble);$("messages").scrollTop=$("messages").scrollHeight;
+    if(!mine) toast(displayName(profileCache.get(m.sender_id)),m.content.slice(0,100));
+  }
+  async function handleGroupMessage(m){
+    if(!selectedGroup||m.group_id!==selectedGroup.id)return;
+    try{await fetchProfilesByIds([m.sender_id]);}catch(e){console.warn("Could not load group sender profile",e);} addGroupMessage(m);
+  }
+  async function openInvite(g){
+    $("inviteModal").classList.remove("hidden");$("inviteNotice").textContent="";
+    const {data,error}=await db.from("profiles").select("id,username,display_name").neq("id",currentUser.id).order("username").limit(150); if(error){$("inviteNotice").textContent=error.message;return;}
+    const {data:members}=await db.from("group_members").select("user_id").eq("group_id",g.id);const ids=new Set((members||[]).map(x=>x.user_id));
+    const render=()=>{$("inviteUsers").innerHTML=(data||[]).filter(p=>p.username.toLowerCase().includes($("inviteSearch").value.trim().toLowerCase())).map(p=>`<div class="invite-user"><span>${escapeHtml(displayName(p))} <small class="muted">@${escapeHtml(p.username)}</small></span>${ids.has(p.id)?'<small class="muted">عضو گروه</small>':`<button data-invite="${escapeHtml(p.id)}">دعوت</button>`}</div>`).join("")||'<p class="muted">کاربری پیدا نشد.</p>';$("inviteUsers").querySelectorAll("[data-invite]").forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await db.from("group_members").insert({group_id:g.id,user_id:b.dataset.invite,role:"member"});if(error){$("inviteNotice").textContent=error.message;b.disabled=false;}else{ids.add(b.dataset.invite);render();toast("دعوت انجام شد","کاربر به گروه اضافه شد.");}});};
+    $("inviteSearch").value="";render();$("inviteSearch").oninput=render;
+  }
+  async function showPublicProfile(userId){
+    try{
+      let profile=profileCache.get(userId);
+      const {data,error}=await db.from("profiles").select("id,username,display_name,bio,avatar_url").eq("id",userId).single();
+      if(error) throw error; profile=data; profileCache.set(userId,data);
+      $("publicProfileName").textContent=displayName(profile);
+      $("publicProfileUsername").textContent="@"+(profile.username||"");
+      $("publicProfileBio").textContent=profile.bio||"هنوز توضیحی ننوشته است.";
+      if(profile.avatar_url){$("publicProfileAvatar").src=profile.avatar_url;$("publicProfileAvatar").classList.remove("hidden");}
+      else{$("publicProfileAvatar").src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#242b50"/><text x="40" y="53" text-anchor="middle" font-size="36" fill="white">${escapeHtml(displayName(profile).slice(0,1))}</text></svg>`);}
+      $("publicProfileModal").classList.remove("hidden");
+    }catch(err){toast("پروفایل در دسترس نیست",err.message||"امکان نمایش پروفایل وجود ندارد.");}
+  }
+  $("viewProfileBtn").addEventListener("click",()=>{if(selectedUser)showPublicProfile(selectedUser.id);});
+  $("closePublicProfile").addEventListener("click",()=>$("publicProfileModal").classList.add("hidden"));
+  $("publicProfileModal").addEventListener("click",e=>{if(e.target===$("publicProfileModal"))$("publicProfileModal").classList.add("hidden");});
+  $("editProfileBtn").addEventListener("click",()=>{$("profileNotice").textContent="";$("profileModal").classList.remove("hidden");});
+  $("closeProfileModal").addEventListener("click",()=>$("profileModal").classList.add("hidden"));
+  $("profileModal").addEventListener("click",e=>{if(e.target===$("profileModal"))$("profileModal").classList.add("hidden");});
+  let profilePreviewUrl = null;
+  $("profileAvatarFile").addEventListener("change",()=>{
+    const f=$("profileAvatarFile").files[0];
+    if(!f) return;
+    if(!["image/png","image/jpeg","image/webp"].includes(f.type)){
+      $("profileAvatarFile").value="";toast("فایل نامعتبر","فقط PNG، JPG یا WEBP مجاز است.");return;
+    }
+    if(f.size>3*1024*1024){$("profileAvatarFile").value="";toast("حجم زیاد","تصویر باید کمتر از ۳ مگابایت باشد.");return;}
+    if(profilePreviewUrl) URL.revokeObjectURL(profilePreviewUrl);
+    profilePreviewUrl=URL.createObjectURL(f);$("avatarPreview").src=profilePreviewUrl;
+  });
+  $("profileForm").addEventListener("submit",async e=>{
+    e.preventDefault();const btn=$("profileForm").querySelector('button[type="submit"]');btn.disabled=true;$("profileNotice").textContent="در حال ذخیره...";
+    try{
+      const display_name=$("profileDisplayName").value.trim(),bio=$("profileBio").value.trim();let avatar_url=currentProfile.avatar_url||null;const file=$("profileAvatarFile").files[0];
+      if(file){if(file.size>3*1024*1024)throw new Error("حجم تصویر باید کمتر از ۳ مگابایت باشد.");const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";const path=`${currentUser.id}/avatar-${Date.now()}.${ext}`;const {error:uploadError}=await db.storage.from("profile-avatars").upload(path,file,{upsert:true,contentType:file.type});if(uploadError)throw uploadError;const {data:publicData}=db.storage.from("profile-avatars").getPublicUrl(path);avatar_url=publicData.publicUrl;}
+      const {data,error}=await db.from("profiles").update({display_name,bio,avatar_url}).eq("id",currentUser.id).select("id,username,display_name,bio,avatar_url").single();if(error)throw error;
+      currentProfile=data;profileCache.set(data.id,data);$("myName").textContent=displayName(data);setAvatar($("myAvatar"),data);setProfilePreview(data);$("profileAvatarFile").value="";if(profilePreviewUrl){URL.revokeObjectURL(profilePreviewUrl);profilePreviewUrl=null;}allProfiles=allProfiles.map(p=>p.id===data.id?data:p);$("profileModal").classList.add("hidden");toast("پروفایل ذخیره شد","تغییراتت اعمال شد.");if(selectedGroup)await refreshGroupRoster(selectedGroup);
+    }catch(err){$("profileNotice").textContent=err.message||"ذخیره پروفایل ناموفق بود.";}finally{btn.disabled=false;}
+  });
+  $("peopleTab").addEventListener("click",()=>showSection("people"));$("groupsTab").addEventListener("click",()=>showSection("groups"));$("discoverTab").addEventListener("click",()=>showSection("discover"));
+  $("createGroupBtn").addEventListener("click",()=>{$("groupModal").classList.remove("hidden");$("groupNotice").textContent="";});
+  $("closeGroupModal").addEventListener("click",()=>$("groupModal").classList.add("hidden"));$("closeInviteModal").addEventListener("click",()=>$("inviteModal").classList.add("hidden"));
+  $("groupModal").addEventListener("click",e=>{if(e.target===$("groupModal")) $("groupModal").classList.add("hidden");});$("inviteModal").addEventListener("click",e=>{if(e.target===$("inviteModal")) $("inviteModal").classList.add("hidden");});
+  $("groupForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("groupName").value.trim();if(name.length<2)return;const btn=$("groupForm").querySelector("button[type=submit]");btn.disabled=true;$("groupNotice").textContent="در حال ساخت گروه...";try{const {data,error}=await db.from("chat_groups").insert({name,description:$("groupDescription").value.trim(),is_public:$("groupPrivacy").value==="true",owner_id:currentUser.id}).select("id,name,description,is_public,owner_id,created_at").single();if(error)throw error;$("groupModal").classList.add("hidden");$("groupForm").reset();showSection("groups");await loadMyGroups();await openGroup(data);toast("گروه ساخته شد",name);}catch(err){$("groupNotice").textContent=err.message;}finally{btn.disabled=false;}});
+  $("userSearch").addEventListener("input",()=>{if(activeSection==="discover")loadPublicGroups().catch(e=>toast("خطا",e.message));});
+
+  function startRealtime() {
+    if (messageChannel) db.removeChannel(messageChannel);
+    messageChannel = db.channel("chat-messages-" + currentUser.id)
+      .on("postgres_changes", {event:"INSERT", schema:"public", table:"messages"}, payload => {
+        addMessage(payload.new);
+        if(payload.new.sender_id!==currentUser.id && (!selectedUser || payload.new.sender_id!==selectedUser.id || selectedGroup)) toast("پیام خصوصی جدید",payload.new.content.slice(0,100));
+      })
+      .on("postgres_changes", {event:"INSERT", schema:"public", table:"group_messages"}, payload => {
+        handleGroupMessage(payload.new);
+        if(payload.new.sender_id!==currentUser.id && (!selectedGroup || payload.new.group_id!==selectedGroup.id)) toast("پیام گروهی جدید",payload.new.content.slice(0,100));
+      })
+      .subscribe();
+
+    if (presenceChannel) db.removeChannel(presenceChannel);
+    presenceChannel = db.channel("online-users", {config:{presence:{key:currentUser.id}}});
+    presenceChannel.on("presence", {event:"sync"}, () => {
+      const state = presenceChannel.presenceState();
+      onlineIds = new Set(Object.keys(state));
+      renderProfiles();
+      if (selectedUser) $("chatStatus").textContent = onlineIds.has(selectedUser.id) ? "آنلاین" : "گفت‌وگوی خصوصی";
+    }).subscribe(async status => {
+      if (status === "SUBSCRIBED") {
+        await presenceChannel.track({username: currentProfile.username, online_at: new Date().toISOString()});
+      }
+    });
+  }
+
+  async function enterApp(user) {
+    currentUser = user;
+    await loadMyProfile();
+    $("authView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    await loadProfiles();
+    const ns=document.createElement("button");ns.id="enableNotifications";ns.className="notice-settings";ns.type="button";ns.textContent="🔔 فعال‌سازی اعلان‌ها";ns.onclick=enableNotifications;$("listCaption").parentElement.after(ns);
+    await loadMyGroups().catch(e=>toast("گروه‌ها در دسترس نیستند",e.message));
+    startRealtime();
+  }
+
+  async function leaveApp() {
+    if (messageChannel) await db.removeChannel(messageChannel);
+    if (presenceChannel) await db.removeChannel(presenceChannel);
+    messageChannel = presenceChannel = null;
+    onlineIds.clear(); currentUser = currentProfile = selectedUser = selectedGroup = null;
+    $("appView").classList.add("hidden");
+    $("authView").classList.remove("hidden");
+    $("messages").classList.add("hidden");
+    $("composer").classList.add("hidden");
+    $("emptyState").classList.remove("hidden");
+    $("usersList").innerHTML = "";
+    $("password").value = "";
+    setMode("login");
+  }
+  $("logoutBtn").addEventListener("click", async () => {
+    await db.auth.signOut();
+    await leaveApp();
+  });
+  let searchTimer;
+  $("userSearch").addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => loadProfiles().catch(error => alert(error.message)), 250);
+  });
+
+  db.auth.onAuthStateChange(async (_event, session) => {
+    if (session?.user && !currentUser) {
+      try { await enterApp(session.user); }
+      catch (error) {
+        setNotice(error.message || "ورود ناموفق بود.", "error");
+        await db.auth.signOut();
+      }
+    }
+  });
+  db.auth.getSession().then(async ({data}) => {
+    if (data.session && !currentUser) {
+      try { await enterApp(data.session.user); }
+      catch (error) { setNotice(error.message || "بارگذاری حساب ناموفق بود.", "error"); }
+    }
+  });
+})();
+</script>
+<script>
+/* UI-only navigation (list <-> chat on phones). Does not touch the app logic above. */
+(() => {
+  const $ = id => document.getElementById(id), app = $("appView"), root = document.documentElement;
+  let inChat = false;
+  const view = v => { app.dataset.view = v; };
+  const close = () => { inChat = false; view("list"); };
+  $("usersList").addEventListener("click", e => {
+    if (!e.target.closest(".user")) return;
+    if (!inChat) { inChat = true; history.pushState({chat: 1}, ""); }
+    view("chat");
+  });
+  $("backBtn").addEventListener("click", () => { inChat ? history.back() : close(); });
+  addEventListener("popstate", () => { if (inChat) close(); });
+  $("logoutBtn").addEventListener("click", close);
+  const vv = window.visualViewport;
+  if (vv) {
+    const fit = () => {
+      root.style.setProperty("--vh", vv.height + "px");
+      root.style.setProperty("--vt", vv.offsetTop + "px");
+      const m = $("messages"); m.scrollTop = m.scrollHeight;
+    };
+    vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
+  }
+})();
+</script>
+</body>
+</html>
